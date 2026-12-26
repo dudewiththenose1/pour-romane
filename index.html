@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Un cadeau pour Romane</title>
+<meta name="description" content="De la part de Léo.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Un cadeau pour Romane">
+<meta property="og:description" content="De la part de Léo.">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#4a1226">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Josefin+Sans:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#3f0f20;--soft:#76485a;--ivory:#fff8ef;--berry:#a3243f;--gold:#ffc65c;--title:"Josefin Sans","Avenir Next",Futura,sans-serif}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{background:#4a1226;color:#fff;font:16px/1.5 Figtree,-apple-system,"Helvetica Neue",sans-serif}
+[hidden]{display:none!important}
+#app{position:fixed;inset:0;overflow:hidden;overflow:clip;background:linear-gradient(#35101f,#8a2342)}
+#warm{position:absolute;inset:0;background:linear-gradient(#a3243f 10%,#d9553f 62%,#f0956a);opacity:0}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0}
+.ui{position:absolute;left:0;right:0;padding-inline:20px;text-align:center;pointer-events:none}
+.ui>*{pointer-events:auto}
+.top{top:clamp(54px,8vh,66px)}
+.bottom{bottom:clamp(18px,3.5vh,40px);display:grid;justify-items:center;gap:12px}
+h1,h2{font-family:var(--title);font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+#intro{isolation:isolate}
+#intro::before{content:"";position:absolute;z-index:-1;inset:-60px 0 -70px;background:linear-gradient(#35101f 35%,#35101f00)}
+.top h1{font-size:clamp(34px,10vw,50px);pointer-events:none}
+.top h2{font-size:clamp(44px,13.5vw,68px);pointer-events:none}
+.top p{margin:8px auto 0;font-size:17px;max-width:30ch;pointer-events:none}
+.fade{transition:opacity .5s,transform .6s cubic-bezier(.2,.9,.3,1)}
+.off{opacity:0;transform:translateY(14px);visibility:hidden;transition:opacity .35s,transform .35s,visibility 0s .35s}
+.top.off{transform:translateY(-14px)}
+button,input{font:600 17px/1.2 Figtree,-apple-system,sans-serif}
+button{border:0;border-radius:18px;min-height:54px;padding:0 24px;background:var(--ivory);color:var(--ink);cursor:pointer;box-shadow:0 4px 0 #0000002e;transition:transform .12s,box-shadow .12s}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #0000002e}
+button:disabled{opacity:.7}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+form{width:min(100%,360px);display:grid;gap:10px;background:var(--ivory);color:var(--ink);padding:16px;border-radius:26px;box-shadow:0 14px 34px #1e060f66;text-align:left}
+form label{font-weight:600}
+form input{width:100%;height:52px;border:2px solid #dfc3b8;border-radius:14px;background:#fff;color:var(--ink);padding:0 14px}
+form input::placeholder{color:#8d6673;font-weight:500}
+form button{background:var(--berry);color:#fff}
+#err{margin:0;text-align:center;font-size:15px;color:#a01532;font-weight:600}
+.shake{animation:sh .4s}@keyframes sh{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+#hint{background:none;box-shadow:none;color:#fff;display:grid;justify-items:center;gap:8px;font-size:19px;padding:6px 20px}
+#hint svg{animation:pull 1.7s infinite cubic-bezier(.5,0,.3,1)}
+#hint.up svg{animation-name:lift}
+@keyframes pull{0%{transform:translateY(-12px);opacity:0}25%{opacity:1}75%{transform:translateY(12px);opacity:1}100%{transform:translateY(14px);opacity:0}}
+@keyframes lift{0%{transform:translateY(12px);opacity:0}25%{opacity:1}75%{transform:translateY(-12px);opacity:1}100%{transform:translateY(-14px);opacity:0}}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.quiet{background:#741a35;color:#fff;box-shadow:none}
+.row button{padding:0 18px}
+#tip{margin:0;font-weight:500}
+#sound{position:absolute;z-index:2;top:8px;right:10px;width:44px;min-height:44px;padding:0;display:grid;place-items:center;border-radius:50%;background:#741a35;color:#fff;box-shadow:none}
+#sound[aria-pressed=true] .no,#sound[aria-pressed=false] .yes{display:none}
+#sheet{position:absolute;inset:0;z-index:5;background:#1e060f8c;transition:opacity .3s,visibility 0s;display:flex;align-items:flex-end;justify-content:center}
+#sheet.off{transform:none}
+#card{background:#fff;color:var(--ink);width:min(100%,460px);max-height:94%;overflow:auto;border-radius:30px 30px 0 0;padding:22px 20px 26px;transition:transform .5s cubic-bezier(.2,.9,.3,1);overscroll-behavior:contain}
+#sheet.off #card{transform:translateY(60%)}
+@media(min-width:700px) and (min-height:760px){#sheet{align-items:center}#card{border-radius:30px}}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.head h2{font-size:26px}
+.head button{min-height:44px;padding:0 16px;border-radius:14px;background:#f8e7de;box-shadow:none;font-size:16px}
+.sum{display:flex;align-items:baseline;gap:14px;margin:8px 0 12px}
+.sum b{flex:none;font:700 58px/1 var(--title);color:var(--berry);white-space:nowrap}
+.sum span{color:var(--soft);line-height:1.35}
+#bars{display:block;width:100%;height:auto;background:#fff}
+.pin{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;background:#f8e7de;border-radius:18px;padding:12px 16px;margin:12px 0}
+.pin b{font:600 34px/1.1 ui-monospace,Menlo,monospace;letter-spacing:.08em}
+.copy{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.copy button,.pin button{min-height:48px;padding:0 12px;font-size:16px;border-radius:14px;box-shadow:none;background:var(--berry);color:#fff}
+#card h3{font:700 20px/1.2 var(--title);margin:20px 0 4px}
+#card p{margin:0 0 8px}
+#card a{color:var(--berry);font-weight:600}
+.small{font-size:14px;color:var(--soft)}
+#live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-height:620px){.top h1{font-size:30px}.top h2{font-size:42px}.top p{font-size:15px}}
+@media(max-height:480px){.top p,#tip{display:none}.top h1,.top h2{font-size:28px}.top{top:10px}.bottom{bottom:10px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app">
+  <div id="warm"></div>
+  <canvas id="c" aria-label="Un paquet cadeau au milieu d'un salon miniature, sous la neige"></canvas>
+
+  <header class="ui top fade" id="intro">
+    <h1>Romane, un cadeau t’attend</h1>
+    <p id="sub">Il neige dehors. Entre vite.</p>
+  </header>
+  <div class="ui top fade off" id="wish">
+    <h2>Joyeux Noël !</h2>
+    <p>De la part de Léo</p>
+  </div>
+
+  <div class="ui bottom fade" id="gate">
+    <form id="f" autocomplete="off">
+      <label for="code">Le mot de passe envoyé par Léo</label>
+      <input id="code" type="text" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="quatre mots" aria-describedby="err">
+      <p id="err" role="alert" hidden></p>
+      <button id="go">Entrer dans le salon</button>
+    </form>
+  </div>
+  <div class="ui bottom fade off" id="back">
+    <button id="again">Ouvrir le paquet</button>
+    <button id="direct" class="quiet">Voir ma carte directement</button>
+  </div>
+  <div class="ui bottom fade off" id="pull">
+    <button id="hint"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="arrow" d="M17 5v23M7 19l10 10 10-10"/></svg><span id="hintText">Tire sur le ruban</span></button>
+  </div>
+  <div class="ui bottom fade off" id="reveal">
+    <button id="see">Voir ma carte cadeau</button>
+  </div>
+  <div class="ui bottom fade off" id="dock">
+    <p id="tip">Touche les objets, fais tourner la pièce.</p>
+    <div class="row">
+      <button id="mine">Ma carte</button>
+      <button id="replay" class="quiet">Rejouer</button>
+    </div>
+  </div>
+
+  <button id="sound" aria-pressed="true" aria-label="Couper le son"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="yes" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.2a8 8 0 0 1 0 11.6"/><path class="no" d="m16 9.5 5 5m0-5-5 5"/></svg></button>
+
+  <section id="sheet" class="off" role="dialog" aria-modal="true" aria-labelledby="st">
+    <div id="card">
+      <div class="head"><h2 id="st">Ta carte cadeau</h2><button id="close">Fermer</button></div>
+      <div class="sum"><b id="amount"></b><span><span id="shop"></span><br>Valable jusqu’au <span id="until" style="white-space:nowrap"></span></span></div>
+      <svg id="bars" role="img" aria-label="Code-barres de la carte cadeau"></svg>
+      <div class="pin"><span>Code de sécurité</span><b id="pin"></b></div>
+      <div class="copy"><button id="cn">Copier le numéro</button><button id="cp">Copier le code</button></div>
+      <h3>Carte de démonstration</h3>
+      <p>Le magasin, le numéro et le code sont inventés. Cette carte n’a aucune valeur.</p>
+    </div>
+  </section>
+  <div id="live" aria-live="polite"></div>
+</main>
+<script src="three.min.js"></script>
+<script src="sound.js?v=2"></script>
+<script src="models.js?v=2"></script>
+<script src="app.js?v=3"></script>
+</body>
+</html>
